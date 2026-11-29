@@ -69,10 +69,10 @@ upNu0a+uAP9Yf+gRSkb2HP6bhBqKoWObzOuIMlYUQeGH+OznZo1hCA==
         <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent" />
         
         <div className="container relative py-20 md:py-28 z-10">
-          <div className="grid md:grid-cols-2 gap-12 items-start animate-fade-in">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start animate-fade-in">
             
             {/* Esquerda: Bio */}
-            <div className="space-y-6">
+            <div className="min-w-0 space-y-6">
               <h1 className="text-4xl md:text-5xl font-bold tracking-tight">
                 Arthur Corona
               </h1>
@@ -112,7 +112,7 @@ upNu0a+uAP9Yf+gRSkb2HP6bhBqKoWObzOuIMlYUQeGH+OznZo1hCA==
             </div>
 
             {/* Direita: Contato Direto*/}
-            <div className="space-y-6 md:pl-8 md:border-l border-border/40">
+            <div className="min-w-0 space-y-6 md:pl-8 md:border-l border-border/40">
               <div>
                 <h3 className="text-sm font-semibold text-foreground mb-2">Comunicação Rápida</h3>
                 <a 
