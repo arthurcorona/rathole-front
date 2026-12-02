@@ -18,6 +18,15 @@ import type {
   CsiTargetDetail,
   CsiTargetKind,
   CsiTimelineEvent,
+  Comment,
+  ForumMeta,
+  ForumListParams,
+  ForumThread,
+  ForumThreadPage,
+  ForumThreadInput,
+  ForumWriteResult,
+  ForumCommentResult,
+  ForumQueue,
 } from '@/types';
 
 export const api = axios.create({
@@ -127,4 +136,47 @@ export const csiApi = {
 
   timeline: (targetId: number) =>
     api.get<CsiTimelineEvent[]>(`/osint/csi/targets/${targetId}/timeline`).then((r) => r.data),
+};
+
+// ---- Fórum ----
+type VoteResult = { upvotes_count: number; has_voted: boolean };
+
+export const forumApi = {
+  /** categorias e endereço das imagens do site (muda só com deploy do back) */
+  meta: () => api.get<ForumMeta>('/forum/meta').then((r) => r.data),
+
+  list: ({ mine, ...params }: ForumListParams) =>
+    api.get<ForumThreadPage>('/forum/threads', { params: { ...params, mine: mine ? '1' : undefined } }).then((r) => r.data),
+
+  thread: (slug: string) => api.get<ForumThread>(`/forum/threads/${encodeURIComponent(slug)}`).then((r) => r.data),
+
+  create: (body: ForumThreadInput) => api.post<ForumWriteResult>('/forum/threads', body).then((r) => r.data),
+
+  update: (id: string, body: Partial<ForumThreadInput>) =>
+    api.put<ForumWriteResult>(`/forum/threads/${id}`, body).then((r) => r.data),
+
+  remove: (id: string) => api.delete(`/forum/threads/${id}`).then((r) => r.data),
+
+  vote: (id: string) => api.post<VoteResult>(`/forum/threads/${id}/vote`).then((r) => r.data),
+  unvote: (id: string) => api.delete<VoteResult>(`/forum/threads/${id}/vote`).then((r) => r.data),
+
+  comments: (threadId: string) => api.get<Comment[]>(`/forum/threads/${threadId}/comments`).then((r) => r.data),
+
+  comment: (threadId: string, body: { content: string; parent_id?: string | null }) =>
+    api.post<ForumCommentResult>(`/forum/threads/${threadId}/comments`, body).then((r) => r.data),
+
+  report: (body: { thread_id?: string; comment_id?: string; reason: string }) =>
+    api.post<{ message: string }>('/forum/reports', body).then((r) => r.data),
+
+  // moderação (admin)
+  queue: () => api.get<ForumQueue>('/forum/admin/queue').then((r) => r.data),
+  approve: (id: string) => api.post(`/forum/admin/threads/${id}/approve`).then((r) => r.data),
+  reject: (id: string, reason: string | null) =>
+    api.post(`/forum/admin/threads/${id}/reject`, { reason }).then((r) => r.data),
+  moderate: (id: string, body: { pinned?: boolean; locked?: boolean }) =>
+    api.patch(`/forum/admin/threads/${id}`, body).then((r) => r.data),
+  purgeThread: (id: string) => api.delete(`/forum/admin/threads/${id}/purge`).then((r) => r.data),
+  approveComment: (id: string) => api.post(`/forum/admin/comments/${id}/approve`).then((r) => r.data),
+  purgeComment: (id: string) => api.delete(`/forum/admin/comments/${id}/purge`).then((r) => r.data),
+  resolveReport: (id: string) => api.post(`/forum/admin/reports/${id}/resolve`).then((r) => r.data),
 };

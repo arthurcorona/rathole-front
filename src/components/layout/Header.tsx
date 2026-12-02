@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { LogIn, LogOut, User, UserCog, Shield, Crown, Menu, FileText, Lightbulb, type LucideIcon } from 'lucide-react';
+import { LogIn, LogOut, User, UserCog, Shield, Crown, Menu, FileText, Lightbulb, MessagesSquare, type LucideIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/AuthContext';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
@@ -19,6 +19,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 // o topo fica só com o logo e um botão.
 const NAV: { to: string; label: string; icon: LucideIcon }[] = [
   { to: '/', label: 'Posts', icon: FileText },
+  { to: '/forum', label: 'Fórum', icon: MessagesSquare },
   { to: '/suggestions', label: 'Sugestões', icon: Lightbulb },
   { to: '/about', label: 'Sobre', icon: User },
   { to: '/prime', label: 'Prime', icon: Crown },

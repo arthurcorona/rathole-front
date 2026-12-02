@@ -13,6 +13,9 @@ import Prime from './pages/Prime';
 import PrimeOsint from './pages/PrimeOsint';
 import PrimeOsintCase from './pages/PrimeOsintCase';
 import PrimeOsintTarget from './pages/PrimeOsintTarget';
+import Forum from './pages/Forum';
+import ForumThread from './pages/ForumThread';
+import ForumEditor from './pages/ForumEditor';
 import { useAuth } from '@/contexts/AuthContext';
 import { Layout } from '@/components/layout/Layout';
 
@@ -57,6 +60,10 @@ function App() {
         <Route path="/reset-password" element={<ResetPassword />} />
         <Route path="/suggestions" element={<Suggestions />} />
         <Route path="/posts/:slug" element={<PostDetail />} />
+        <Route path="/forum" element={<Forum />} />
+        <Route path="/forum/novo" element={<PrivateRoute><ForumEditor /></PrivateRoute>} />
+        <Route path="/forum/:slug" element={<ForumThread />} />
+        <Route path="/forum/:slug/editar" element={<PrivateRoute><ForumEditor /></PrivateRoute>} />
         {/* Prime (área de membros): a própria página mostra a landing para quem não é membro */}
         <Route path="/prime" element={<Prime />} />
         {/* CSI (investigações e consultas, ponte para o ratosint): fase de teste, só admin */}

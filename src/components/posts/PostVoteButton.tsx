@@ -10,6 +10,8 @@ interface PostVoteButtonProps {
   initialVoted?: boolean;
   /** 'compact' pra lista, 'inline' pra página do post */
   variant?: 'compact' | 'inline';
+  /** rota de voto; padrão é a do post do blog (o fórum usa /forum/threads/:id/vote) */
+  votePath?: string;
 }
 
 export function PostVoteButton({
@@ -17,7 +19,9 @@ export function PostVoteButton({
   initialCount = 0,
   initialVoted = false,
   variant = 'compact',
+  votePath,
 }: PostVoteButtonProps) {
+  const path = votePath ?? `/posts/${postId}/vote`;
   const { user } = useAuth();
   const [isVoting, setIsVoting] = useState(false);
   const [hasVoted, setHasVoted] = useState(initialVoted);
@@ -36,11 +40,11 @@ export function PostVoteButton({
     setIsVoting(true);
     try {
       if (hasVoted) {
-        await api.delete(`/posts/${postId}/vote`);
+        await api.delete(path);
         setHasVoted(false);
         setCount((c) => Math.max(0, c - 1));
       } else {
-        await api.post(`/posts/${postId}/vote`);
+        await api.post(path);
         setHasVoted(true);
         setCount((c) => c + 1);
       }

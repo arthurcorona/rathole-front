@@ -8,6 +8,7 @@ import { Plus, Edit, Trash2, FileText, ShieldAlert, Lightbulb, Users as UsersIco
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { RadarAdmin } from '@/components/radar/RadarAdmin';
+import { ForumAdmin } from '@/components/forum/ForumAdmin';
 
 const AdminDashboard = () => {
   const [posts, setPosts] = useState<Post[]>([]);
@@ -131,6 +132,9 @@ const AdminDashboard = () => {
 
         {/* Radar: curadoria das notícias (pensado para o celular) */}
         <RadarAdmin />
+
+        {/* Fórum: fila de aprovação, comentários em revisão e denúncias */}
+        <ForumAdmin />
 
         {/* Lista de Posts */}
         <div className="mt-10 bg-card border border-border rounded-xl overflow-hidden shadow-sm">

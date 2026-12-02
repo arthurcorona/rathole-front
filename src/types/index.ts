@@ -37,7 +37,12 @@ export interface Comment {
   id: string;
   content: string;
   created_at: string;
-  post_id: string;
+  post_id?: string | null;      // comentário de post do blog
+  forum_thread_id?: string | null; // ou de tópico do fórum
+  /** fórum: em revisão (só o autor e o admin recebem) */
+  pending?: boolean;
+  /** fórum: apagado, mas mantido como "removido" porque tem respostas */
+  removed?: boolean;
   // comment pode ser de user logado OU anônimo
   user_id?: string | null;
   user?: User;
@@ -248,4 +253,118 @@ export interface CsiTimelineEvent {
   texto: string;
   url?: string | null;
   job_id?: string;
+}
+
+// ---- Fórum ----
+export type ForumThreadStatus = 'pending' | 'published' | 'rejected';
+export type ForumSort = 'recent' | 'top';
+
+export interface ForumCategory {
+  slug: string;
+  label: string;
+}
+
+export interface ForumMeta {
+  categories: ForumCategory[];
+  max_pending_per_user: number;
+}
+
+export interface ForumThreadSummary {
+  id: string;
+  slug: string;
+  title: string;
+  category: string;
+  status: ForumThreadStatus;
+  rejection_reason: string | null;
+  pinned: boolean;
+  locked: boolean;
+  upvotes_count: number;
+  comments_count: number;
+  last_activity_at: string;
+  created_at: string;
+  author_id: string;
+  author: { username: string; avatar_url: string | null };
+  has_voted: boolean;
+  excerpt?: string; // só na lista
+}
+
+export interface ForumThread extends ForumThreadSummary {
+  content: string;
+  approved_at: string | null;
+  updated_at: string;
+  is_author: boolean;
+  can_edit: boolean;
+  /** o que o filtro achou (só quando o tópico está fora do ar) */
+  sensitive: string[];
+}
+
+export interface ForumThreadPage {
+  items: ForumThreadSummary[];
+  total: number;
+  page: number;
+  limit: number;
+}
+
+export interface ForumListParams {
+  category?: string;
+  sort?: ForumSort;
+  mine?: boolean;
+  page?: number;
+  limit?: number;
+}
+
+export interface ForumThreadInput {
+  title: string;
+  content: string;
+  category: string;
+}
+
+export interface ForumWriteResult {
+  message: string;
+  sensitive: string[];
+  status?: ForumThreadStatus;                                         // edição
+  thread?: { id: string; slug: string; status: ForumThreadStatus };   // criação
+}
+
+export interface ForumCommentResult {
+  message: string;
+  pending: boolean;
+  sensitive: string[];
+}
+
+export interface ForumQueueThread {
+  id: string;
+  slug: string;
+  title: string;
+  content: string;
+  category: string;
+  created_at: string;
+  updated_at: string;
+  author: { username: string; is_member: boolean };
+  sensitive: string[];
+}
+
+export interface ForumQueueComment {
+  id: string;
+  content: string;
+  created_at: string;
+  author: { username: string } | null;
+  thread: { id: string; slug: string; title: string };
+  sensitive: string[];
+}
+
+export interface ForumQueueReport {
+  id: string;
+  reason: string;
+  created_at: string;
+  reporter: string | null;
+  kind: 'thread' | 'comment';
+  thread: { id: string; slug: string; title: string; deleted?: boolean } | null;
+  comment: { id: string; content: string; author: string | null; deleted: boolean } | null;
+}
+
+export interface ForumQueue {
+  threads: ForumQueueThread[];
+  comments: ForumQueueComment[];
+  reports: ForumQueueReport[];
 }

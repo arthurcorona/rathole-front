@@ -19,13 +19,18 @@ export function Footer() {
             </span>
           </div>
 
-          <nav className="flex items-center gap-6">
-            <Link 
-              to="/" 
+          <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            <Link
+              to="/"
               className="text-sm text-muted-foreground hover:text-foreground transition-colors">
               Posts
             </Link>
-            <Link 
+            <Link
+              to="/forum"
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+              Fórum
+            </Link>
+            <Link
               to="/suggestions" 
               className="text-sm text-muted-foreground hover:text-foreground transition-colors">
               Sugestões

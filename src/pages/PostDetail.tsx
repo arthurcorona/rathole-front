@@ -218,7 +218,7 @@ const PostDetail = () => {
 
         {/* Comments Section */}
         <div className="border-t border-border/50 pt-12">
-          <CommentSection postId={post.id} />
+          <CommentSection target={{ kind: 'post', id: post.id }} />
         </div>
       </article>
     </Layout>
